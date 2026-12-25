@@ -1,5 +1,6 @@
 'use client'
 
+import { imageDimensions } from 'app/lib/get-image-dimensions'
 import Link from 'next/link'
 import { useState, useEffect, useRef } from 'react'
 import portfolioData from '../lib/portfolio.json'
@@ -233,6 +234,7 @@ export function PortfolioOrganic({ featuredOnly = false, limit }: PortfolioOrgan
                           }
                         }}
                         src={item.src}
+                        {...imageDimensions(item.src)}
                         alt={item.alt}
                         className="w-full h-auto motion-reduce:filter-none"
                         style={{

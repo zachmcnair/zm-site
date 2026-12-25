@@ -1,5 +1,6 @@
 'use client'
 
+import { imageDimensions } from 'app/lib/get-image-dimensions'
 import { useEffect, useRef, useState } from 'react'
 
 interface CaseStudyContentProps {
@@ -93,6 +94,8 @@ export function CaseStudyContent({ content }: CaseStudyContentProps) {
     })
   }
 
+  let groupedThrough = -1
+
   return (
     <div className="flex flex-col gap-[60px] md:gap-[80px]">
       {/* Project Images and Videos */}
@@ -107,6 +110,7 @@ export function CaseStudyContent({ content }: CaseStudyContentProps) {
                     <div className="relative w-full overflow-hidden">
                       <img
                         src={item.src}
+                        {...imageDimensions(item.src)}
                         alt={item.alt}
                         className="w-full h-auto object-contain"
                         loading="eager"
@@ -117,6 +121,7 @@ export function CaseStudyContent({ content }: CaseStudyContentProps) {
                       <div className="relative w-full overflow-hidden md:col-span-2">
                         <img
                           src={item.src}
+                          {...imageDimensions(item.src)}
                           alt={item.alt}
                           className="w-full h-auto object-contain"
                           loading="eager"
@@ -128,6 +133,7 @@ export function CaseStudyContent({ content }: CaseStudyContentProps) {
                       <div className="relative w-full overflow-hidden md:col-span-3">
                         <img
                           src={item.src}
+                          {...imageDimensions(item.src)}
                           alt={item.alt}
                           className="w-full h-auto object-contain"
                           loading="eager"
@@ -138,6 +144,7 @@ export function CaseStudyContent({ content }: CaseStudyContentProps) {
                     <div className="relative w-full overflow-hidden">
                       <img
                         src={item.src}
+                        {...imageDimensions(item.src)}
                         alt={item.alt}
                         className="w-full h-auto object-contain"
                         loading="eager"
@@ -292,16 +299,8 @@ export function CaseStudyContent({ content }: CaseStudyContentProps) {
               const image = item
               const isVisible = visibleImages.has(idx)
               
-              // Track if this image was already rendered as part of a previous group
-              const wasRenderedInGroup = 
-                (image.layout === '2col' && idx > 0 && media[idx - 1]?.layout === '2col' && media[idx - 1]?.type === 'image') ||
-                (image.layout === '3col' && idx > 0 && media[idx - 1]?.layout === '3col' && media[idx - 1]?.type === 'image') ||
-                (image.layout === '3col' && idx > 1 && media[idx - 2]?.layout === '3col' && media[idx - 2]?.type === 'image')
-              
-              if (wasRenderedInGroup) {
-                return null
-              }
-              
+              if (idx <= groupedThrough) return null
+
               if (image.layout === 'full') {
                 return (
                   <div key={idx} className="relative w-full overflow-hidden">
@@ -311,6 +310,7 @@ export function CaseStudyContent({ content }: CaseStudyContentProps) {
                       }}
                       data-image-index={idx}
                       src={image.src}
+                      {...imageDimensions(image.src)}
                       alt={image.alt || 'Project image'}
                       className="w-full h-auto object-contain motion-reduce:opacity-100 motion-reduce:filter-none"
                       loading={idx < 6 ? "eager" : "lazy"}
@@ -328,6 +328,7 @@ export function CaseStudyContent({ content }: CaseStudyContentProps) {
                 const shouldGroup = nextItem && nextItem.type === 'image' && nextItem.layout === '2col'
                 
                 if (shouldGroup) {
+                  groupedThrough = idx + 1
                   const isVisible2 = visibleImages.has(idx + 1)
                   return (
                     <div key={idx} className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
@@ -338,6 +339,7 @@ export function CaseStudyContent({ content }: CaseStudyContentProps) {
                           }}
                           data-image-index={idx}
                           src={image.src}
+                          {...imageDimensions(image.src)}
                           alt={image.alt}
                           className="w-full h-auto object-contain motion-reduce:opacity-100 motion-reduce:filter-none"
                           loading={idx < 6 ? "eager" : "lazy"}
@@ -355,6 +357,7 @@ export function CaseStudyContent({ content }: CaseStudyContentProps) {
                           }}
                           data-image-index={idx + 1}
                           src={nextItem.src}
+                          {...imageDimensions(nextItem.src)}
                           alt={nextItem.alt}
                           className="w-full h-auto object-contain motion-reduce:opacity-100 motion-reduce:filter-none"
                           loading={idx + 1 < 6 ? "eager" : "lazy"}
@@ -378,6 +381,7 @@ export function CaseStudyContent({ content }: CaseStudyContentProps) {
                           }}
                           data-image-index={idx}
                           src={image.src}
+                          {...imageDimensions(image.src)}
                           alt={image.alt}
                           className="w-full h-auto object-contain motion-reduce:opacity-100 motion-reduce:filter-none"
                           loading={idx < 6 ? "eager" : "lazy"}
@@ -399,6 +403,7 @@ export function CaseStudyContent({ content }: CaseStudyContentProps) {
                                   nextItem2 && nextItem2.type === 'image' && nextItem2.layout === '3col'
                 
                 if (shouldGroup) {
+                  groupedThrough = idx + 2
                   const isVisible2 = visibleImages.has(idx + 1)
                   const isVisible3 = visibleImages.has(idx + 2)
                   return (
@@ -410,6 +415,7 @@ export function CaseStudyContent({ content }: CaseStudyContentProps) {
                           }}
                           data-image-index={idx}
                           src={image.src}
+                          {...imageDimensions(image.src)}
                           alt={image.alt}
                           className="w-full h-auto object-contain"
                           loading={idx < 6 ? "eager" : "lazy"}
@@ -427,6 +433,7 @@ export function CaseStudyContent({ content }: CaseStudyContentProps) {
                           }}
                           data-image-index={idx + 1}
                           src={nextItem1.src}
+                          {...imageDimensions(nextItem1.src)}
                           alt={nextItem1.alt}
                           className="w-full h-auto object-contain"
                           loading={idx + 1 < 6 ? "eager" : "lazy"}
@@ -444,6 +451,7 @@ export function CaseStudyContent({ content }: CaseStudyContentProps) {
                           }}
                           data-image-index={idx + 2}
                           src={nextItem2.src}
+                          {...imageDimensions(nextItem2.src)}
                           alt={nextItem2.alt}
                           className="w-full h-auto object-contain"
                           loading={idx + 2 < 6 ? "eager" : "lazy"}
@@ -467,6 +475,7 @@ export function CaseStudyContent({ content }: CaseStudyContentProps) {
                           }}
                           data-image-index={idx}
                           src={image.src}
+                          {...imageDimensions(image.src)}
                           alt={image.alt}
                           className="w-full h-auto object-contain"
                           loading={idx < 6 ? "eager" : "lazy"}
@@ -490,6 +499,7 @@ export function CaseStudyContent({ content }: CaseStudyContentProps) {
                       }}
                       data-image-index={idx}
                       src={image.src}
+                      {...imageDimensions(image.src)}
                       alt={image.alt || 'Project image'}
                       className="w-full h-auto object-contain motion-reduce:opacity-100 motion-reduce:filter-none"
                       loading={idx < 6 ? "eager" : "lazy"}

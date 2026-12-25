@@ -99,14 +99,12 @@ export function CaseStudyNavigation({ previous, next, currentSlug, allCaseStudie
           >
             {/* Background Image */}
             {displayPrevious.image && (
-              <div 
-                className="absolute inset-0 opacity-10 group-hover:opacity-15 transition-opacity"
-                style={{
-                  backgroundImage: `url(${displayPrevious.image.startsWith('/') ? displayPrevious.image : `/${displayPrevious.image}`})`,
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center',
-                  backgroundRepeat: 'no-repeat',
-                }}
+              <img
+                src={displayPrevious.image.startsWith('/') ? displayPrevious.image : `/${displayPrevious.image}`}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 w-full h-full object-cover opacity-10 group-hover:opacity-15 transition-opacity"
                 aria-hidden="true"
               />
             )}
@@ -157,14 +155,12 @@ export function CaseStudyNavigation({ previous, next, currentSlug, allCaseStudie
           >
             {/* Background Image */}
             {displayNext.image && (
-              <div 
-                className="absolute inset-0 opacity-10 group-hover:opacity-15 transition-opacity"
-                style={{
-                  backgroundImage: `url(${displayNext.image.startsWith('/') ? displayNext.image : `/${displayNext.image}`})`,
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center',
-                  backgroundRepeat: 'no-repeat',
-                }}
+              <img
+                src={displayNext.image.startsWith('/') ? displayNext.image : `/${displayNext.image}`}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 w-full h-full object-cover opacity-10 group-hover:opacity-15 transition-opacity"
                 aria-hidden="true"
               />
             )}

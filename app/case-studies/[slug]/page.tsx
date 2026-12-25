@@ -23,9 +23,10 @@ export async function generateMetadata({ params }: CaseStudyPageProps): Promise<
   const { slug } = await params
   const caseStudy = getPostBySlug(slug, 'case-studies')
   
-  if (!caseStudy) {
+  if (!caseStudy || (caseStudy.meta.published === false && process.env.NODE_ENV !== 'development')) {
     return {
       title: 'Case Study Not Found',
+      robots: { index: false, follow: false },
     }
   }
 

@@ -1,5 +1,6 @@
 'use client'
 
+import { imageDimensions } from 'app/lib/get-image-dimensions'
 import { useEffect, useRef } from 'react'
 
 interface CaseStudyHeroProps {
@@ -40,6 +41,7 @@ export function CaseStudyHero({ title, client, roles, description, collaborators
             <div className="md:hidden relative w-full overflow-hidden mb-4">
               <img
                 src={featuredImage.src}
+                {...imageDimensions(featuredImage.src)}
                 alt={featuredImage.alt}
                 className="w-full h-auto object-contain"
                 loading="eager"
