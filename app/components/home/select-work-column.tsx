@@ -1,5 +1,6 @@
 'use client'
 
+import { imageDimensions } from 'app/lib/get-image-dimensions'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { ColumnLabel } from './column-label'
@@ -76,6 +77,7 @@ function WorkItem({ item, index }: { item: Item; index: number }) {
       <img
         ref={imgRef}
         src={item.src}
+        {...imageDimensions(item.src)}
         alt={item.alt}
         onLoad={() => setLoaded(true)}
         className="w-full h-auto motion-reduce:filter-none"

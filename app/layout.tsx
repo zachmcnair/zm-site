@@ -6,7 +6,7 @@ import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import Footer from './components/footer'
 import { baseUrl } from './sitemap'
-import { faktumRegular, faktumMedium, faktumBold, faktumLight, faktumSemiBold, faktumExtraBold, dmMono, newsreader, vt323, xanhMono, instrumentSerif } from './fonts'
+import { dmMono, newsreader, vt323, xanhMono, instrumentSerif } from './fonts'
 import { ThemeProvider } from 'next-themes'
 import Script from 'next/script'
 import { LastFmProvider } from './components/lastfm-context'
@@ -152,7 +152,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`text-black bg-white dark:text-white dark:bg-black ${faktumRegular.variable} ${faktumMedium.variable} ${faktumBold.variable} ${faktumLight.variable} ${faktumSemiBold.variable} ${faktumExtraBold.variable} ${dmMono.variable} ${newsreader.variable} ${vt323.variable} ${xanhMono.variable} ${instrumentSerif.variable} ${GeistMono.className}`}
+      className={`text-black bg-white dark:text-white dark:bg-black ${dmMono.variable} ${newsreader.variable} ${vt323.variable} ${xanhMono.variable} ${instrumentSerif.variable} ${GeistMono.className}`}
     >
       <head>
         {/* No-flash: apply persisted experience mode/texture before first paint */}

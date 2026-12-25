@@ -17,20 +17,7 @@ export function LastFmScrobbler() {
     )
   }
 
-  // Show error state
-  if (error) {
-    return (
-      <div className="flex items-center gap-2" role="alert">
-        <div className="w-10 h-10 rounded" style={{ backgroundColor: 'var(--raised)' }} aria-hidden="true"></div>
-        <div className="text-sm" style={{ color: 'var(--text)' }}>
-          <div>Error: {error}</div>
-        </div>
-      </div>
-    )
-  }
-
-  // Show actual track data or empty state
-  if (tracks.length === 0) {
+  if (error || tracks.length === 0) {
     return (
       <div className="flex items-center gap-2" role="status">
         <div className="w-10 h-10 rounded" style={{ backgroundColor: 'var(--raised)' }} aria-hidden="true"></div>

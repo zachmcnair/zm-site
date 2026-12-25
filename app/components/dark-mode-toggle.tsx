@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 
 export function DarkModeToggle() {
   const [mounted, setMounted] = useState(false)
-  const { theme, setTheme } = useTheme()
+  const { resolvedTheme, setTheme } = useTheme()
 
   useEffect(() => {
     setMounted(true)
@@ -21,18 +21,19 @@ export function DarkModeToggle() {
     )
   }
 
+  const isDark = resolvedTheme === 'dark'
   const toggleTheme = () => {
-    setTheme(theme === 'dark' ? 'light' : 'dark')
+    setTheme(isDark ? 'light' : 'dark')
   }
 
   return (
     <button
       onClick={toggleTheme}
       className="nav-tip min-w-[44px] min-h-[44px] flex items-center justify-center transition-colors hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] rounded"
-      aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-      data-tip={theme === 'dark' ? 'Dark' : 'Light'}
+      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      data-tip={isDark ? 'Dark' : 'Light'}
     >
-      {theme === 'dark' ? (
+      {isDark ? (
         <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" style={{ color: 'var(--text)' }} aria-hidden="true">
           <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
         </svg>

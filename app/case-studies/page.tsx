@@ -21,7 +21,7 @@ export default function CaseStudiesPage() {
   const caseStudies = getAllPosts('case-studies')
 
   return (
-    <div className="max-w-4xl mx-auto">
+    <div className="max-w-4xl mx-auto pt-12 px-8 md:px-20">
       <header className="mb-12">
         <h1 className="text-4xl font-faktum-medium tracking-tight mb-4">
           Case Studies

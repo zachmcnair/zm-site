@@ -23,9 +23,10 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const { slug } = await params
   const post = getPostBySlug(slug, 'blog')
   
-  if (!post) {
+  if (!post || (post.meta.published === false && process.env.NODE_ENV !== 'development')) {
     return {
       title: 'Post Not Found',
+      robots: { index: false, follow: false },
     }
   }
 
@@ -52,7 +53,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params
   const post = getPostBySlug(slug, 'blog')
 
-  if (!post) {
+  if (!post || (post.meta.published === false && process.env.NODE_ENV !== 'development')) {
     notFound()
   }
 
@@ -65,7 +66,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const nextPost = currentIndex < allPosts.length - 1 ? allPosts[currentIndex + 1] : null
 
   return (
-    <article className="max-w-4xl mx-auto px-8 md:px-20">
+    <article className="max-w-4xl mx-auto pt-12 px-8 md:px-20">
       <header className="mb-8">
         <Link 
           href="/blog" 
