@@ -119,7 +119,7 @@ export const memo: MemoParagraph[] = [
     id: 'current-work',
     segments: [
       'Recently, I built and launched ',
-      { text: 'Safeclip', href: 'https://spaceclipapp.com' },
+      { text: 'Safeclip', href: 'https://safeclip.io' },
       ", a privacy-first clipping and transcription desktop application on MacOS, Windows, and Linux for people who can't afford to send their content to the cloud. I led the marcom and product design for ",
       { text: 'Think Agents', href: 'https://thinkagents.ai' },
       ' and 6079ai, where I built everything from the design system to a gamified community web app with real users competing in real time. With ',
